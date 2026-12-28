@@ -33,7 +33,7 @@ function show(page){if(page!=='game')window.QuestAnalytics?.stop();if(page!=='ga
 function menu(){if(!name){show('welcome');return} $('greeting').textContent='¡Hola, '+name+'!';for(const m of Object.keys(modes))$('menu-'+m).textContent=load(m).solved.length+' de '+modeTotal(m)+' países conquistados';show('menu')}
 $('name').value=name;$('nameForm').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return;name=n;storage.set('geoquest-name',name);menu()};$('brand').onclick=e=>{e.preventDefault();menu()};$('player').onclick=()=>{show('welcome');$('name').focus()};$('back').onclick=menu;
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.mode));
-function start(m){window.QuestAnalytics?.start(m);mode=m;$('game').dataset.mode=m;setStats(false);state=load(m);filter='Todos';skipped=new Set();$('gameTitle').textContent=modes[m].title;$('modeName').textContent=modes[m].name;show('game');resetView(false);renderProgress();if(m==='language')choosePhrase();else question()}
+function start(m){window.QuestAnalytics?.start(m,name);mode=m;$('game').dataset.mode=m;setStats(false);state=load(m);filter='Todos';skipped=new Set();$('gameTitle').textContent=modes[m].title;$('modeName').textContent=modes[m].name;show('game');resetView(false);renderProgress();if(m==='language')choosePhrase();else question()}
 
 function stopPhrase(){
  clearTimeout(audioTimer);audioTimer=null;

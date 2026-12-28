@@ -1,8 +1,8 @@
 // GeoQuest PWA — one cache per repository scope; no external resources.
 const SCOPE = self.registration.scope;
 const PREFIX = 'geoquest:' + SCOPE + ':';
-const CACHE = PREFIX + 'v8';
-const FILES = ["locale-data.js?v=8", "locale.js?v=8", "quest-config.js?v=8", "quest-tracker.js?v=8", "app.js?v=8", 
+const CACHE = PREFIX + 'v10';
+const FILES = ["locale-data.js?v=10", "locale.js?v=10", "quest-config.js?v=10", "quest-tracker.js?v=10", "app.js?v=10", 
   "./",
   "index.html",
   "style.css",
@@ -208,8 +208,8 @@ const FILES = ["locale-data.js?v=8", "locale.js?v=8", "quest-config.js?v=8", "qu
   "flags/co.svg",
   "flags/mt.svg",
   "flags/ug.svg",
-  "style.css?v=8",
-  "app.js?v=8",
+  "style.css?v=10",
+  "app.js?v=10",
   "icon.svg?v=6",
   "manifest.webmanifest?v=6",
   "language-data.js?v=6",

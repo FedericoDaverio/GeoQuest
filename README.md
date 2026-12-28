@@ -11,32 +11,6 @@ Juego educativo de geografía en español. Funciona íntegramente en el navegado
 
 Los primeros tres juegos incluyen 195 países (193 miembros de la ONU y dos observadores). El mapa tiene límites políticos orientativos. El progreso y errores por continente se guardan localmente según el nombre del jugador. El botón con luna/sol cambia entre tema claro y oscuro; la elección queda guardada en ese navegador.
 
-## Publicar en GitHub Pages (sin programación)
-
-1. Descomprime el ZIP en tu computadora. Dentro de la carpeta GeoQuest están `index.html`, `app.js`, `style.css` y las carpetas `audio`, `flags`, `tools` y `licenses`.
-2. Instala [GitHub Desktop](https://desktop.github.com/) y entra en tu cuenta de GitHub.
-3. En GitHub Desktop selecciona **File → New repository**. Nombre: `GeoQuest`. Elige una ubicación local. No selecciones una licencia adicional sin decidir primero qué permisos quieres otorgar sobre tu código. Crea el repositorio.
-4. Con **Repository → Show in Explorer** abre la carpeta del repositorio nuevo. Copia **todo el contenido de la carpeta GeoQuest descomprimida** a ese repositorio, directamente en su raíz (incluidos los archivos ocultos `.nojekyll` y `.gitignore`). No copies una carpeta GeoQuest dentro de otra carpeta GeoQuest.
-5. En GitHub Desktop, en **Changes**, escribe el mensaje `Initial release: GeoQuest v6`, haz **Commit to main**, luego **Publish repository**. Desmarca **Keep this code private** si eliges GitHub Pages con GitHub Free y aceptas que tanto el código como el juego sean públicos.
-6. En github.com abre el repositorio. Entra en **Settings → Pages**. En **Build and deployment** selecciona **Deploy from a branch**, la rama **main** y la carpeta **/ (root)**. Haz clic en **Save**.
-7. Tras la publicación, en Pages aparecerá **Visit site**. Normalmente la dirección será `https://TU-USUARIO.github.io/GeoQuest/` (depende de los nombres exactos de tu cuenta y repo).
-
-Documentación: [Configurar GitHub Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
-## Alternativa: comandos de Git
-
-Crea primero un repositorio vacío en GitHub (sin README, licencia ni .gitignore). Abre una terminal dentro de la carpeta descomprimida. Sustituye TU-USUARIO por tu usuario real:
-
-```bash
-git init -b main
-git add .
-git commit -m "Initial release: GeoQuest v6"
-git remote add origin https://github.com/TU-USUARIO/GeoQuest.git
-git push -u origin main
-```
-
-Configura Pages como se indica arriba. Para publicar actualizaciones: modifica los archivos, haz un nuevo commit y push. No necesitas Node.js, npm ni ejecutar una compilación para jugar o publicar.
-
 ## Jugar sin conexión e instalar la app
 
 **Desde GitHub Pages:** conecta el dispositivo a Internet y abre la página una vez. Espera a que se carguen los mapas, banderas y diez archivos de audio. Cuando termine la instalación de recursos el indicador de conexión mostrará, al pasar el cursor, que los recursos están descargados. En Chrome o Edge busca en el menú la opción de instalar el sitio como aplicación; en Safari para iOS usa Compartir → Añadir a pantalla de inicio. Después de la primera descarga completa puedes abrir la app sin conexión. Compruébalo desconectando Internet y recargando.

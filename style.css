@@ -138,3 +138,9 @@ body.game-active{overflow:hidden;background:#d6e6eb}body.game-active header{heig
 @media(max-width:740px){.themeToggle{padding:6px 8px;min-width:34px;min-height:34px}#themeText{display:none}.headright{gap:6px}}
 @media(max-width:420px){header{padding-inline:12px}.headright #player{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.headright .connection{font-size:10px;white-space:nowrap}.brand{white-space:nowrap}}
 @media(max-width:350px){.headright .connection{display:none}}
+
+/* Language next to theme; uses existing theme colors. */
+.language-select{font:inherit;font-size:13px;max-width:105px;min-width:0;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 7px;cursor:pointer}
+.language-select option{color:#223345;background:#fff}
+:root[data-theme=dark] .language-select option{color:#e8eff6;background:#172b3a}
+@media(max-width:550px){.language-select{font-size:11px;max-width:82px;padding:4px}.headright,.header-right{gap:5px;flex-wrap:wrap;justify-content:flex-end}}

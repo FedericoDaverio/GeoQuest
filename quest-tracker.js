@@ -70,16 +70,25 @@
  window.addEventListener('online',flush);
  setInterval(()=>{tick();if(s&&Date.now()-lastSent>=15000){queue();lastSent=Date.now()}flush()},5000);
  document.addEventListener('DOMContentLoaded',()=>{
-  if(!configured)return;
+
+  const words={
+   es:['Privacidad y estadísticas','Cerrar','Compartir estadísticas de juego','Se envían a Quest Analytics el apodo, un identificador aleatorio, tipo de dispositivo, tiempo activo, juego, aciertos y errores. Solo administradores autorizados pueden consultarlos. No uses un nombre real. Puedes dejar de compartir aquí; se eliminan los envíos pendientes, no los datos ya recibidos.','Tu navegador solicita no compartir estadísticas.'],
+   en:['Privacy and statistics','Close','Share game statistics','Quest Analytics receives your nickname, random ID, device type, active play time, game, correct answers and errors. Only authorized administrators can access them. Do not use a real name. You can stop sharing here; pending uploads are removed, not data already received.','Your browser requests that statistics not be shared.'],
+   it:['Privacy e statistiche','Chiudi','Condividi statistiche di gioco','Quest Analytics riceve soprannome, ID casuale, tipo di dispositivo, tempo attivo, gioco, risposte corrette ed errori. Solo gli amministratori autorizzati possono consultarli. Non usare un nome reale. Puoi interrompere la condivisione qui; gli invii in coda vengono rimossi, non i dati già ricevuti.','Il browser chiede di non condividere statistiche.']
+  };
   const form=document.querySelector('#welcome #nameForm');if(!form)return;
-  const label=document.createElement('label');label.style.cssText='display:flex;align-items:flex-start;gap:8px;max-width:550px;margin:12px auto;padding:9px 12px;font:inherit;font-size:13px;text-align:left;line-height:1.4;color:inherit;border:1px solid currentColor;border-radius:9px;opacity:.9;';
-  const c=document.createElement('input');c.type='checkbox';c.dataset.questConsent='1';c.checked=consent;c.addEventListener('change',()=>setConsent(c.checked));c.style.cssText='margin-top:3px;flex:none';
-  const t=document.createElement('span');t.textContent='Compartir estadísticas de juego (opcional). Quest Analytics recibirá el nombre o apodo que introduzcas, un identificador aleatorio, tipo de dispositivo, juego, tiempo activo, aciertos y errores. Solo el administrador podrá consultar los resultados. Puedes usar un apodo; desmarca para no compartir. Cambia tu elección aquí en Inicio.';
-  label.append(c,t);
-  if(privacySignal()){const p=document.createElement('span');p.textContent='Tu navegador ha solicitado no compartir estadísticas.';t.append(document.createElement('br'),p)}
-  form.after(label);syncCheckboxes();ready=true;
-  // No session is recorded until the player enters a game; old permitted queues may sync.
-  flush()
+  const dialog=document.createElement('dialog');dialog.id='questPrivacyDialog';dialog.setAttribute('aria-labelledby','questPrivacyTitle');dialog.dataset.noTranslate='1';
+  const heading=document.createElement('h2');heading.id='questPrivacyTitle';
+  const open=document.createElement('button');open.id='questPrivacyButton';open.type='button';open.dataset.noTranslate='1';open.setAttribute('aria-haspopup','dialog');
+  const close=document.createElement('button');close.type='button';close.addEventListener('click',()=>dialog.close());
+  open.addEventListener('click',()=>dialog.showModal());
+  dialog.addEventListener('close',()=>open.focus());
+  function labels(){const w=words[document.documentElement.lang]||words.es;heading.textContent=w[0];open.textContent=w[0];close.textContent=w[1];caption.textContent=w[2];note.textContent=w[3];signal.textContent=privacySignal()?w[4]:'';}
+  form.after(open);document.body.append(dialog);new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+  const label=document.createElement('label'),c=document.createElement('input'),caption=document.createElement('span'),note=document.createElement('p'),signal=document.createElement('p');
+  c.type='checkbox';c.dataset.questConsent='1';c.addEventListener('change',()=>setConsent(c.checked));label.append(c,caption);
+  dialog.append(heading,label,note,signal,close);labels();syncCheckboxes();ready=configured;flush();
 
  });
 })();

@@ -180,3 +180,41 @@ body.game-active #game{height:auto;overflow:hidden;flex:1 1 0}#game .gameTop{fle
 @media(max-height:520px){.modeBody p,.modeBody .eyebrow{display:none}.modeArt{min-height:24px}.menuTop p{display:none}.menuTop h1{font-size:25px}.hero small{display:none}}
 /* Keep the form reachable at extreme zoom without scrolling the whole page. */
 .heroCopy{max-height:100%;overflow:auto;overscroll-behavior:contain}
+
+/* Balanced full-viewport layout: navigation/settings only in the mission menu.
+   Game surfaces use the available width; artwork preserves its proportions. */
+body:has(#menu[hidden])>header{display:none!important}
+body:has(#game:not([hidden]))>footer{display:none!important}
+body>main:not([hidden]){width:100%;max-width:none;min-width:0}
+#welcome{padding:clamp(8px,1.6vw,26px)}
+#welcome .hero{max-width:none;width:100%;margin:0}
+#menu{max-width:none;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2.1vw,36px)}
+#menu>.menuTop,#menu>.menu-heading,#menu>.menuHead,#menu>.overview{width:100%;max-width:1480px;margin-inline:auto}
+#menu>.modes,#menu>.cards{width:100%;max-width:1480px;margin-inline:auto;gap:clamp(10px,1.4vw,22px)}
+@media(min-width:1101px) and (min-height:630px){
+ #menu>.modes,#menu>.cards{flex:0 1 auto;height:clamp(290px,62dvh,510px)}
+}
+@media(max-width:700px){#menu{justify-content:flex-start;padding:10px 12px}#menu>.modes,#menu>.cards{gap:8px}}
+/* In exceptional narrow/short viewports, only the relevant inner panel scrolls. */
+.mission-status{flex:none;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.mission-status p,.mission-status h2,.mission-status h3{margin:0}
+.mission-status button{flex-shrink:0}
+/* Flat top mission strip; map uses the whole remaining screen. */
+#game{padding:0;max-width:none}
+#game .gameTop{min-height:50px;padding:8px clamp(12px,2vw,30px)}
+#game .gameTop h1{font-size:clamp(16px,2vw,23px)}
+#game .mission-status{padding:0 clamp(12px,2vw,30px);background:#f9fcfa;border-bottom:1px solid var(--line);z-index:7}
+#game .mission-status:has(#feedback:empty):has(#celebration[hidden]){display:none}
+#game .mission-status #feedback{font-size:14px;padding:9px 0;margin:0;min-height:0;line-height:1.35}
+#game .mission-status #feedback:empty,#game .mission-status:has(#celebration:not([hidden])) #feedback{display:none}
+#game .mission-status .celebration{position:static;transform:none;animation:none;box-shadow:none;border:0;background:transparent;padding:9px 0;max-width:100%;width:100%;display:flex;gap:12px;align-items:center;justify-content:flex-start}
+#game .mission-status .celebration>div{flex:1;min-width:0}
+#game .mission-status .celebration h2{font-size:clamp(16px,2vw,22px);margin:0}
+#game .mission-status .celebration p{font-size:13px;margin:2px 0}
+#game .mission-status .next{margin-left:auto}
+[data-theme=dark] #game .mission-status{background:#142330}
+#game .quiz{width:min(710px,calc(100% - 140px));max-height:calc(100% - 65px)}
+#game[data-mode="map"] .quiz{width:min(420px,calc(100% - 125px))}
+#game[data-mode="language"] .quiz{width:min(750px,calc(100% - 140px))}
+@media(min-width:1101px){#menu .modeBody{padding:18px}.modeArt{flex:1}.heroCopy{width:min(650px,52%)}}
+@media(max-width:740px){#game .gameTop{min-height:44px;padding:7px 10px}#game .mission-status{padding:0 10px}#game .mission-status .celebration{gap:7px;padding:6px 0}#game .mission-status .celebration .next{padding:7px 9px;font-size:12px}#game .mission-status .celebration p{font-size:11px}#game .mission-status #feedback{font-size:12px;padding:6px 0}#game .quiz{width:calc(100% - 20px)}#game[data-mode="map"] .quiz{width:calc(100% - 70px)}#game[data-mode="language"] .quiz{width:calc(100% - 20px)}}
